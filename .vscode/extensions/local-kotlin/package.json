@@ -1,0 +1,23 @@
+{
+  "name": "local-kotlin",
+  "displayName": "Local Kotlin",
+  "version": "0.0.1",
+  "publisher": "local",
+  "engines": { "vscode": "^1.80.0" },
+  "contributes": {
+    "languages": [
+      {
+        "id": "kotlin",
+        "extensions": [".kt", ".kts"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "kotlin",
+        "scopeName": "source.kotlin",
+        "path": "./kotlin.tmLanguage.json"
+      }
+    ]
+  }
+}

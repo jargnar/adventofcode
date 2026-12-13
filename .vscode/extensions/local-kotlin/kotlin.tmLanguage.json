@@ -1,0 +1,58 @@
+{
+  "scopeName": "source.kotlin",
+  "patterns": [
+    { "name": "comment.block.kotlin", "begin": "/\\*", "end": "\\*/" },
+    { "name": "comment.line.double-slash.kotlin", "match": "//.*$" },
+    {
+      "name": "string.quoted.triple.kotlin",
+      "begin": "\"\"\"",
+      "end": "\"\"\"",
+      "patterns": [{ "include": "#interpolation" }]
+    },
+    {
+      "name": "string.quoted.double.kotlin",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        { "name": "constant.character.escape.kotlin", "match": "\\\\." },
+        { "include": "#interpolation" }
+      ]
+    },
+    {
+      "name": "string.quoted.single.kotlin",
+      "match": "'([^'\\\\]|\\\\.)*'"
+    },
+    { "name": "storage.type.annotation.kotlin", "match": "@[A-Za-z_]\\w*" },
+    {
+      "name": "keyword.control.kotlin",
+      "match": "\\b(if|else|when|for|while|do|return|break|continue|throw|try|catch|finally|import|package)\\b"
+    },
+    {
+      "name": "storage.type.kotlin",
+      "match": "\\b(fun|val|var|class|interface|object|typealias|enum|data|sealed|open|abstract|override|private|protected|public|internal|companion|const|lateinit|inline|infix|operator|tailrec|suspend|vararg|inner|init|constructor)\\b"
+    },
+    {
+      "name": "keyword.operator.word.kotlin",
+      "match": "\\b(in|is|as|by|where)\\b"
+    },
+    { "name": "constant.language.kotlin", "match": "\\b(true|false|null)\\b" },
+    { "name": "variable.language.kotlin", "match": "\\b(this|super|it)\\b" },
+    {
+      "name": "constant.numeric.kotlin",
+      "match": "\\b(0[xX][0-9a-fA-F_]+|0[bB][01_]+|[0-9][0-9_]*(\\.[0-9_]+)?([eE][+-]?[0-9_]+)?[fFdDlLuU]*)\\b"
+    },
+    { "name": "entity.name.type.kotlin", "match": "\\b[A-Z][A-Za-z0-9_]*\\b" },
+    {
+      "match": "\\b([a-z_]\\w*)(?=\\s*\\()",
+      "captures": { "1": { "name": "entity.name.function.kotlin" } }
+    }
+  ],
+  "repository": {
+    "interpolation": {
+      "patterns": [
+        { "name": "variable.other.kotlin", "match": "\\$[A-Za-z_]\\w*" },
+        { "name": "meta.embedded.line.kotlin", "begin": "\\$\\{", "end": "\\}" }
+      ]
+    }
+  }
+}

@@ -1,2 +1,22 @@
 [tools]
+java = "latest"
+kotlin = "latest"
 rust = "latest"
+
+[tasks.kt]
+raw = true
+quiet = true
+run = '''
+#!/usr/bin/env bash
+set -euo pipefail
+src="$1"; shift
+[[ "$src" != /* ]] && src="$MISE_ORIGINAL_CWD/$src"
+rel="${src#"$MISE_PROJECT_ROOT/"}"
+jar="$MISE_PROJECT_ROOT/target/kt/${rel//\//_}.jar"
+mkdir -p "$MISE_PROJECT_ROOT/target/kt"
+if [[ ! -f "$jar" || "$src" -nt "$jar" ]]; then
+  kotlinc "$src" -include-runtime -d "$jar"
+fi
+cd "$(dirname "$src")"
+java -jar "$jar" "$@"
+'''

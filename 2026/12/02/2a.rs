@@ -1,5 +1,5 @@
 fn solve(input: &str) -> u64 {
-    let (mut cur, mut dist) = (0u64, 0u64);
+    let (cur, mut dist) = (0u64, 0u64);
     for b in input.bytes() {
         let next = match b {
             b'r' => 0,
