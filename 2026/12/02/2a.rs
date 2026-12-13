@@ -10,8 +10,11 @@ fn solve(input: &str) -> u64 {
             b'v' => 5,
             _ => continue,
         };
-        dist += (next + 5 - cur) % 6 + 1;
-        cur = next;
+        let mut step = (next + 6 - cur) % 6;
+        if step == 0 {
+            step = 6;
+        }
+        dist += step;
     }
     dist
 }
